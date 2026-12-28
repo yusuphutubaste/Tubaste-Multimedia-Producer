@@ -35,7 +35,7 @@
 .gallery-eyebrow,
 .about-eyebrow {
   margin-bottom: 0.5rem;
-  color: #6c63ff; /* Main purple brand accent color */
+  color: #5148df; /* Main purple brand accent color */
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -270,7 +270,7 @@ body {
 /* Feature box paragraph text */
 .feature-card p {
   margin-bottom: 0;
-  color: #697386;
+  color: #4f5665;
 }
 
 /* ---------- Home Bottom Call-to-Action ---------- */
@@ -545,7 +545,7 @@ body {
 /* Individual rows inside the skills card with divider lines */
 .about-service-list li {
   padding: 1rem 0;
-  color: #697386;
+  color: #4f5665;
   border-top: 1px solid #e2e5ec;
 }
 
