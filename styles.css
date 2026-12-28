@@ -567,6 +567,11 @@ body {
   background: #f5f6fa;
 }
 
+/* Keeps the service-section introduction readable against its gray background */
+.about-services-section .section-heading > p:last-child {
+  color: #343b48;
+}
+
 /* Individual service card styling on about.html */
 .about-service-card {
   overflow: hidden;
