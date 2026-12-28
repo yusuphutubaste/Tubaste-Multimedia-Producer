@@ -1,494 +1,334 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the Tubaste multimedia production gallery featuring video editing, music production, posters and web design.">
-  <title>Gallery | Tubaste Multimedia Producer</title>
 
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta
+    name="description"
+    content="View Tubaste Media's video, music, poster, and website projects."
+  >
+  <title>Gallery | Tubaste Media</title>
 
-  <!-- Custom CSS -->
+  <!-- Bootstrap styles -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Your website styles -->
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    .phone-photo-card {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      border-radius: 8px;
-      cursor: pointer;
-      background: #e9ecef;
-    }
-
-
-
-    .phone-photo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .25s ease;
-    }
-
-    .phone-photo-card:hover img {
-      transform: scale(1.06);
-    }
-
-    .phone-photo-label {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 10px 8px;
-      font-size: .75rem;
-      color: white;
-      background: linear-gradient(transparent, rgba(0,0,0,.8));
-      opacity: 0;
-      transition: opacity .2s ease;
-    }
-
-    .phone-photo-card:hover .phone-photo-label,
-    .phone-photo-card:focus .phone-photo-label {
-      opacity: 1;
-    }
-
-    .phone-photo-card:focus-visible {
-      outline: 3px solid #0d6efd;
-      outline-offset: 3px;
-    }
-
-    #viewerImg {
-      max-height: 75vh;
-      width: 100%;
-      object-fit: contain;
-    }
-
-    @media (hover: none) {
-      .phone-photo-label {
-        opacity: 1;
-      }
-    }
-  </style>
 </head>
 
-<body id="top" class="bg-light text-dark">
+<body id="top">
 
-  <!-- Navigation -->
+  <!-- Navigation menu -->
   <nav class="navbar navbar-dark bg-dark sticky-top shadow-sm">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">Tubaste Media</a>
 
       <div class="dropdown ms-auto">
-        <button class="btn btn-outline-light dropdown-toggle"
+        <button
+          class="btn btn-outline-light dropdown-toggle"
           type="button"
           id="mainNavDropdown"
           data-bs-toggle="dropdown"
-          aria-expanded="false">
+          aria-expanded="false"
+        >
           Menu
         </button>
 
-        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark shadow"
-          aria-labelledby="mainNavDropdown">
-
+        <ul
+          class="dropdown-menu dropdown-menu-end dropdown-menu-dark shadow"
+          aria-labelledby="mainNavDropdown"
+        >
           <li><a class="dropdown-item" href="index.html">Home</a></li>
           <li><a class="dropdown-item" href="about.html">About</a></li>
-          <li><a class="dropdown-item active" href="gallery.html" aria-current="page">Gallery</a></li>
-
+          <li>
+            <a class="dropdown-item active" href="gallery.html" aria-current="page">
+              Gallery
+            </a>
+          </li>
           <li><hr class="dropdown-divider"></li>
-
-          <li><h6 class="dropdown-header text-uppercase small text-white-50">Portfolio</h6></li>
-
-          <li><a class="dropdown-item ps-4" href="index.html#video">Video Production &amp; Editing</a></li>
-          <li><a class="dropdown-item ps-4" href="index.html#audio">Music Beats &amp; Audio</a></li>
-          <li><a class="dropdown-item ps-4" href="index.html#design">Posters &amp; Web Media</a></li>
-
+          <li><a class="dropdown-item" href="index.html#video">Video editing</a></li>
+          <li><a class="dropdown-item" href="index.html#audio">Music and audio</a></li>
+          <li><a class="dropdown-item" href="index.html#design">Posters and websites</a></li>
           <li><hr class="dropdown-divider"></li>
-
           <li><a class="dropdown-item" href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Header -->
-  <header class="bg-white py-4 border-bottom">
-    <div class="container py-2">
-      <h1 class="display-5 fw-bold mb-1">Tubaste</h1>
-      <p class="h4 fw-light text-muted mb-0">Media &amp; Photo Gallery</p>
+
+  <!-- Page heading -->
+  <header class="gallery-hero">
+    <div class="container">
+      <p class="gallery-eyebrow">Tubaste Media</p>
+      <h1>My Work</h1>
+      <p>Take a look at my video, music, and design projects.</p>
     </div>
   </header>
 
-  <!-- Gallery -->
-  <main class="container mt-4">
 
-    <div class="text-center mb-4">
-      <h2 class="fw-bold">My Creative Work</h2>
-      <p class="text-muted">Explore my video, audio, graphic design and digital media projects.</p>
+  <!-- Gallery and filters -->
+  <main class="container gallery-main">
+
+    <!-- Gallery introduction -->
+    <div class="section-heading text-center">
+      <h2>Project Gallery</h2>
+      <p>Choose a category or select a photo to see it larger.</p>
     </div>
 
-    <!-- Filters -->
+    <!-- Category filter buttons -->
     <section aria-label="Gallery filters">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-
-        <div class="btn-group btn-group-sm" role="group" aria-label="Filter photos">
-
-          <button type="button" class="btn btn-dark filter-btn active" data-filter="all" aria-pressed="true">
-            All Photos
+      <div class="gallery-toolbar">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Filter gallery">
+          <button
+            type="button"
+            class="btn btn-dark filter-btn active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
           </button>
 
-          <button type="button" class="btn btn-outline-dark filter-btn" data-filter="video" aria-pressed="false">
+          <button
+            type="button"
+            class="btn btn-outline-dark filter-btn"
+            data-filter="video"
+            aria-pressed="false"
+          >
             Video
           </button>
 
-          <button type="button" class="btn btn-outline-dark filter-btn" data-filter="audio" aria-pressed="false">
+          <button
+            type="button"
+            class="btn btn-outline-dark filter-btn"
+            data-filter="audio"
+            aria-pressed="false"
+          >
             Audio
           </button>
 
-          <button type="button" class="btn btn-outline-dark filter-btn" data-filter="posters" aria-pressed="false">
-            Posters &amp; Web
+          <button
+            type="button"
+            class="btn btn-outline-dark filter-btn"
+            data-filter="posters"
+            aria-pressed="false"
+          >
+            Design
           </button>
-
         </div>
 
         <span class="text-muted small" id="photoCount" aria-live="polite">
           Showing 5 photos
         </span>
-
       </div>
     </section>
 
-    <!-- Photo Grid -->
-    <div class="row row-cols-3 row-cols-md-4 row-cols-lg-6 g-2 mb-5" id="galleryGrid">
 
-      <!-- Photo 1 -->
+    <!-- Photo grid: copy a gallery item to add another photo -->
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 mb-5" id="galleryGrid">
+
+      <!-- Photo 1: change the image path, title, description, and category -->
       <div class="col gallery-item" data-category="video">
-        <div class="phone-photo-card"
-          tabindex="0"
-          role="button"
-          aria-label="View Creative Production Desk"
-          data-title="Creative Production Desk"
-          data-desc="Studio setup for editing and media production.">
-
-          <img src="images/1. merandadevan-desk-7897411_1920.jpg"
-            alt="Creative Production Desk"
-            loading="lazy">
-
-          <div class="phone-photo-label">Production Desk</div>
-        </div>
+        <button
+          class="phone-photo-card"
+          type="button"
+          aria-label="View production desk photo"
+          data-title="Production Desk"
+          data-desc="A workspace for video and media projects."
+        >
+          <img
+            src="images/1. merandadevan-desk-7897411_1920.jpg"
+            alt="Production desk"
+            loading="lazy"
+          >
+          <span class="phone-photo-label">Production Desk</span>
+        </button>
       </div>
 
       <!-- Photo 2 -->
       <div class="col gallery-item" data-category="audio">
-        <div class="phone-photo-card"
-          tabindex="0"
-          role="button"
-          aria-label="View Music Beats and Audio"
-          data-title="Music Beats &amp; Audio"
-          data-desc="Beat production and sound mixing workstation.">
-
-          <img src="images/2. nejko-computer-5903052_1920.jpg"
-            alt="Music Beats and Audio"
-            loading="lazy">
-
-          <div class="phone-photo-label">Music &amp; Audio</div>
-        </div>
+        <button
+          class="phone-photo-card"
+          type="button"
+          aria-label="View music and audio photo"
+          data-title="Music and Audio"
+          data-desc="A workspace for making beats and mixing sound."
+        >
+          <img
+            src="images/2. nejko-computer-5903052_1920.jpg"
+            alt="Music and audio production setup"
+            loading="lazy"
+          >
+          <span class="phone-photo-label">Music and Audio</span>
+        </button>
       </div>
 
       <!-- Photo 3 -->
       <div class="col gallery-item" data-category="video">
-        <div class="phone-photo-card"
-          tabindex="0"
-          role="button"
-          aria-label="View Video Production and Editing"
-          data-title="Video Production &amp; Editing"
-          data-desc="Video timeline and post-production workflow.">
-
-          <img src="images/3. recklessstudios-video-editing-1141505_1920.jpg"
-            alt="Video Production and Editing"
-            loading="lazy">
-
-          <div class="phone-photo-label">Video Editing</div>
-        </div>
+        <button
+          class="phone-photo-card"
+          type="button"
+          aria-label="View video editing photo"
+          data-title="Video Editing"
+          data-desc="Editing video for online and social media projects."
+        >
+          <img
+            src="images/3. recklessstudios-video-editing-1141505_1920.jpg"
+            alt="Video editing workstation"
+            loading="lazy"
+          >
+          <span class="phone-photo-label">Video Editing</span>
+        </button>
       </div>
 
       <!-- Photo 4 -->
       <div class="col gallery-item" data-category="video">
-        <div class="phone-photo-card"
-          tabindex="0"
-          role="button"
-          aria-label="View Post Production Timeline"
-          data-title="Post-Production Timeline"
-          data-desc="Color grading, transitions and sound synchronization.">
-
-          <img src="images/4. terydanphiri-editing-7320119_1920.jpg"
-            alt="Post Production Timeline"
-            loading="lazy">
-
-          <div class="phone-photo-label">Timeline Edit</div>
-        </div>
+        <button
+          class="phone-photo-card"
+          type="button"
+          aria-label="View video timeline photo"
+          data-title="Video Timeline"
+          data-desc="Putting video clips and sound together."
+        >
+          <img
+            src="images/4. terydanphiri-editing-7320119_1920.jpg"
+            alt="Video editing timeline"
+            loading="lazy"
+          >
+          <span class="phone-photo-label">Video Timeline</span>
+        </button>
       </div>
 
       <!-- Photo 5 -->
       <div class="col gallery-item" data-category="posters">
-        <div class="phone-photo-card"
-          tabindex="0"
-          role="button"
-          aria-label="View Posters and Web Media"
-          data-title="Posters &amp; Web Media"
-          data-desc="Promotional posters, cover art and graphic design.">
-
-          <img src="images/5. wahidkhene-adobe-3744897_1920.jpg"
-            alt="Posters and Web Media"
-            loading="lazy">
-
-          <div class="phone-photo-label">Posters &amp; Design</div>
-        </div>
+        <button
+          class="phone-photo-card"
+          type="button"
+          aria-label="View poster and design photo"
+          data-title="Posters and Design"
+          data-desc="Design work for posters, covers, and online media."
+        >
+          <img
+            src="images/5. wahidkhene-adobe-3744897_1920.jpg"
+            alt="Poster and graphic design work"
+            loading="lazy"
+          >
+          <span class="phone-photo-label">Posters and Design</span>
+        </button>
       </div>
 
-      <!-- Add more photos here using the same format  here I will add more photo -->
+      <!-- Add more photos here by copying one photo block above.
+           Set data-category to video, audio, or posters. -->
 
     </div>
-
   </main>
 
-  <!-- Photo Viewer Modal -->
-  <div class="modal fade" id="photoViewerModal" tabindex="-1"
-    aria-labelledby="viewerTitle" aria-hidden="true">
 
+  <!-- Large photo viewer -->
+  <div
+    class="modal fade"
+    id="photoViewerModal"
+    tabindex="-1"
+    aria-labelledby="viewerTitle"
+    aria-hidden="true"
+  >
     <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content gallery-modal">
 
-      <div class="modal-content bg-black text-white border-secondary">
-
-        <div class="modal-header border-secondary py-2">
-          <h5 class="modal-title fw-bold" id="viewerTitle">Photo Title</h5>
-
-          <button type="button"
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="viewerTitle">Photo</h2>
+          <button
+            type="button"
             class="btn-close btn-close-white"
             data-bs-dismiss="modal"
-            aria-label="Close"></button>
+            aria-label="Close photo"
+          ></button>
         </div>
 
-        <div class="modal-body p-0 text-center bg-black">
-          <img id="viewerImg"
-            src=""
-            alt="Full-size gallery photo">
+        <div class="modal-body">
+          <img id="viewerImg" src="" alt="">
         </div>
 
-        <div class="modal-footer border-secondary justify-content-between py-2">
-
+        <div class="modal-footer">
           <button type="button" class="btn btn-outline-light btn-sm" id="prevPhotoBtn">
             &larr; Previous
           </button>
 
-          <span class="small text-white-50 text-center" id="viewerDesc"></span>
+          <p class="small text-white-50 text-center mb-0" id="viewerDesc"></p>
 
           <button type="button" class="btn btn-outline-light btn-sm" id="nextPhotoBtn">
             Next &rarr;
           </button>
-
         </div>
+
       </div>
     </div>
   </div>
 
+
   <!-- Footer -->
-  <footer class="bg-black text-light pt-5 pb-3 border-top border-secondary">
-
+  <footer class="site-footer">
     <div class="container">
-
       <div class="row g-4">
 
         <div class="col-lg-4">
-          <h5 class="fw-bold text-white">Tubaste Multimedia Producer</h5>
-          <p class="text-secondary small">
-            Video editing, original music beats, promotional posters and creator websites built to look sharp and sound clean.
+          <h2 class="footer-title">Tubaste Media</h2>
+          <p>
+            Video editing, music, posters, and websites
+            for artists and businesses.
           </p>
         </div>
 
         <div class="col-6 col-lg-2">
-          <h6 class="fw-semibold text-white">Navigate</h6>
-          <ul class="list-unstyled small">
-            <li class="mb-1"><a href="index.html" class="text-secondary text-decoration-none">Home</a></li>
-            <li class="mb-1"><a href="about.html" class="text-secondary text-decoration-none">About</a></li>
-            <li class="mb-1"><a href="gallery.html" class="text-secondary text-decoration-none">Gallery</a></li>
-            <li class="mb-1"><a href="contact.html" class="text-secondary text-decoration-none">Contact</a></li>
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
 
         <div class="col-6 col-lg-3">
-          <h6 class="fw-semibold text-white">Specialties</h6>
-          <ul class="list-unstyled small">
-            <li class="mb-1"><a href="index.html#video" class="text-secondary text-decoration-none">Video Production &amp; Editing</a></li>
-            <li class="mb-1"><a href="index.html#audio" class="text-secondary text-decoration-none">Music Beats &amp; Mixing</a></li>
-            <li class="mb-1"><a href="index.html#design" class="text-secondary text-decoration-none">Posters &amp; Web Media</a></li>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="index.html#video">Video editing</a></li>
+            <li><a href="index.html#audio">Music and audio</a></li>
+            <li><a href="index.html#design">Posters and websites</a></li>
           </ul>
         </div>
 
         <div class="col-lg-3">
-          <h6 class="fw-semibold text-white">Connect</h6>
-          <ul class="list-unstyled small">
-            <li class="mb-1"><a href="contact.html" class="text-secondary text-decoration-none">Book a Project</a></li>
-            <li class="mb-1"><a href="#top" class="text-secondary text-decoration-none">Back to Top</a></li>
+          <h3>Get in Touch</h3>
+          <ul>
+            <li><a href="contact.html">Ask about a project</a></li>
+            <li><a href="#top">Back to top</a></li>
           </ul>
         </div>
 
       </div>
 
-      <hr class="border-secondary my-4">
+      <hr>
 
-      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary">
-
-        <span>&copy; 2026 Tubaste Multimedia Producer. All rights reserved.</span>
-
-        <div class="mt-2 mt-sm-0">
-          <a href="privacy.html" class="text-secondary text-decoration-none me-3">Privacy</a>
-          <a href="terms.html" class="text-secondary text-decoration-none">Terms</a>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Tubaste Media. All rights reserved.</span>
+        <div>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
         </div>
-
       </div>
     </div>
   </footer>
 
-  <!-- Bootstrap 5 JavaScript Bundle -->
+
+  <!-- Bootstrap JavaScript -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Gallery JavaScript -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-
-      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
-      const filterButtons = document.querySelectorAll('.filter-btn');
-
-      const modalElement = document.getElementById('photoViewerModal');
-      const viewerModal = new bootstrap.Modal(modalElement);
-
-      const viewerImg = document.getElementById('viewerImg');
-      const viewerTitle = document.getElementById('viewerTitle');
-      const viewerDesc = document.getElementById('viewerDesc');
-
-      const photoCount = document.getElementById('photoCount');
-
-      let currentIndex = 0;
-      let visibleCards = [];
-
-      function updateVisibleCards() {
-        visibleCards = galleryItems
-          .filter(item => !item.hidden)
-          .map(item => item.querySelector('.phone-photo-card'));
-
-        photoCount.textContent = `Showing ${visibleCards.length} photos`;
-      }
-
-      function showPhoto(index) {
-
-        if (visibleCards.length === 0) return;
-
-        currentIndex = (index + visibleCards.length) % visibleCards.length;
-
-        const card = visibleCards[currentIndex];
-        const img = card.querySelector('img');
-
-        viewerImg.src = img.src;
-        viewerImg.alt = img.alt;
-
-        viewerTitle.textContent =
-          `${card.dataset.title} (${currentIndex + 1} of ${visibleCards.length})`;
-
-        viewerDesc.textContent = card.dataset.desc || '';
-      }
-
-      // Open photo
-      function openPhoto(card) {
-
-        updateVisibleCards();
-
-        currentIndex = visibleCards.indexOf(card);
-
-        if (currentIndex < 0) return;
-
-        showPhoto(currentIndex);
-        viewerModal.show();
-      }
-
-      document.querySelectorAll('.phone-photo-card').forEach(card => {
-
-        card.addEventListener('click', function () {
-          openPhoto(card);
-        });
-
-        card.addEventListener('keydown', function (event) {
-
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openPhoto(card);
-          }
-
-        });
-
-      });
-
-      // Next photo
-      document.getElementById('nextPhotoBtn').addEventListener('click', function () {
-        showPhoto(currentIndex + 1);
-      });
-
-      // Previous photo
-      document.getElementById('prevPhotoBtn').addEventListener('click', function () {
-        showPhoto(currentIndex - 1);
-      });
-
-      // Keyboard navigation
-      document.addEventListener('keydown', function (event) {
-
-        if (!modalElement.classList.contains('show')) return;
-
-        if (event.key === 'ArrowRight') {
-          showPhoto(currentIndex + 1);
-        }
-
-        if (event.key === 'ArrowLeft') {
-          showPhoto(currentIndex - 1);
-        }
-
-      });
-
-      // Gallery filters
-      filterButtons.forEach(button => {
-
-        button.addEventListener('click', function () {
-
-          const filter = button.dataset.filter;
-
-          filterButtons.forEach(btn => {
-            btn.classList.remove('btn-dark', 'active');
-            btn.classList.add('btn-outline-dark');
-            btn.setAttribute('aria-pressed', 'false');
-          });
-
-          button.classList.remove('btn-outline-dark');
-          button.classList.add('btn-dark', 'active');
-          button.setAttribute('aria-pressed', 'true');
-
-          galleryItems.forEach(item => {
-
-            const category = item.dataset.category;
-
-            item.hidden = filter !== 'all' && category !== filter;
-
-          });
-
-          updateVisibleCards();
-
-        });
-
-      });
-
-      updateVisibleCards();
-
-    });
-  </script>
-
+  <!-- Gallery features: filters and photo viewer -->
+  <script src="gallery.js"></script>
 </body>
 </html>

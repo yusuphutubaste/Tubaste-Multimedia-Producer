@@ -1,0 +1,1354 @@
+/* ==================================================
+   HOME PAGE STYLES
+   Change the values in each section to customize it.
+   ================================================== */
+
+
+/* ---------- HERO / TOP INTRO ---------- */
+/*
+  Change padding to make this area taller or shorter.
+  Change the background color or gradient to change its look.
+*/
+.home-hero {
+  padding: 4.5rem 0;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(108, 99, 255, 0.1), transparent 35%),
+    #fff;
+}
+
+/* Small label above the main heading */
+.home-eyebrow {
+  margin-bottom: 0.6rem;
+  color: #6c63ff; /* Change the accent color here */
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Main page title */
+.home-hero h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(3rem, 8vw, 5rem); /* Minimum, responsive size, maximum */
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+/* Short description under the main title */
+.home-intro {
+  max-width: 600px; /* Change this to make the text line wider or narrower */
+  margin-bottom: 1.75rem;
+  color: #697386;
+  font-size: 1.15rem;
+}
+
+
+/* ---------- IMAGE CAROUSEL ---------- */
+/*
+  max-width controls how wide the carousel can get.
+  Reduce it if you want the pictures smaller on large screens.
+*/
+.home-carousel-section {
+  margin-top: 3rem;
+  margin-bottom: 4rem;
+}
+
+#mediaCarousel {
+  max-width: 1000px; /* Change this to make the carousel narrower or wider */
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #171923;
+  box-shadow: 0 1rem 2.5rem rgba(23, 25, 35, 0.12);
+}
+
+/*
+  Image height:
+  clamp(minimum, responsive size, maximum).
+  Change 400px to make desktop images shorter or taller.
+*/
+#mediaCarousel .carousel-item img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 38vw, 400px);
+  object-fit: cover; /* Crops images neatly without stretching them */
+}
+
+/* Text box shown over each carousel image */
+#mediaCarousel .carousel-caption {
+  right: 8%;
+  bottom: 1.5rem;
+  left: 8%;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(16, 18, 26, 0.78);
+}
+
+#mediaCarousel .carousel-caption h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#mediaCarousel .carousel-caption p {
+  margin-bottom: 0;
+}
+
+
+/* ---------- SECTION HEADINGS ---------- */
+/* Space around the services section */
+.home-section {
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+}
+
+/* Width and spacing for section title and introduction */
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+}
+
+/* Section titles */
+.section-heading h2 {
+  margin-bottom: 0.65rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+/* Short text below section titles */
+.section-heading > p:last-child {
+  color: #697386;
+}
+
+
+/* ---------- SERVICE CARDS ---------- */
+/* Card shape, border, shadow, and hover movement */
+.service-card {
+  overflow: hidden;
+  border: 1px solid #e7eaf0;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(23, 25, 35, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Card lift when someone points at it */
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(23, 25, 35, 0.11);
+}
+
+/* Space inside each service card */
+.service-card .card-body {
+  padding: 1.5rem;
+}
+
+/* Service card titles */
+.service-card .card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Service card descriptions */
+.service-card .card-text {
+  color: #697386;
+}
+
+/* Space around the button at the bottom of each card */
+.service-card .card-footer {
+  padding: 0 1.5rem 1.5rem;
+  background: #fff;
+  border: 0;
+}
+
+
+/* ---------- WHY WORK WITH ME CARDS ---------- */
+/* Background and spacing for the whole section */
+.why-section {
+  padding: 5rem 0;
+  background: #fff;
+  border-top: 1px solid #e7eaf0;
+  border-bottom: 1px solid #e7eaf0;
+}
+
+/* Individual feature cards */
+.feature-card {
+  padding: 1.5rem;
+  background: #f7f8fb;
+  border: 1px solid #e7eaf0;
+  border-radius: 1rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Small lift when hovering over a feature card */
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.8rem 1.8rem rgba(23, 25, 35, 0.08);
+}
+
+/* Feature card headings */
+.feature-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Feature card descriptions */
+.feature-card p {
+  margin-bottom: 0;
+  color: #697386;
+}
+
+
+/* ---------- BOTTOM CONTACT SECTION ---------- */
+.home-cta {
+  padding: 4rem 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.28), transparent 60%),
+    #171923;
+}
+
+.home-cta h2 {
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.home-cta p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  padding: 3.5rem 0 1.25rem;
+  color: #adb5bd;
+  background: #10121a;
+}
+
+.site-footer h3 {
+  margin-bottom: 1rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.site-footer .footer-title {
+  font-size: 1.2rem;
+}
+
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer li {
+  margin-bottom: 0.45rem;
+}
+
+.site-footer a {
+  color: #adb5bd;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer hr {
+  margin: 2rem 0 1.25rem;
+  border-color: #3b3e48;
+}
+
+/* Copyright and policy links at the bottom */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #adb5bd;
+  font-size: 0.85rem;
+}
+
+.footer-bottom a + a {
+  margin-left: 1rem;
+}
+
+
+/* ---------- PHONE / SMALL SCREEN STYLES ---------- */
+@media (max-width: 767.98px) {
+  /* Center the hero text and buttons on phones */
+  .home-hero {
+    padding: 3.5rem 0;
+    text-align: center;
+  }
+
+  .home-intro {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .home-buttons {
+    justify-content: center;
+  }
+
+  /* Carousel image height on phones.
+     Change 240px to make phone images shorter or taller. */
+  #mediaCarousel .carousel-item img {
+    height: 240px;
+  }
+
+  /* Make the image caption smaller on phones */
+  #mediaCarousel .carousel-caption {
+    right: 12%;
+    bottom: 1rem;
+    left: 12%;
+    padding: 0.65rem;
+  }
+
+  #mediaCarousel .carousel-caption h2 {
+    font-size: 1rem;
+  }
+
+  #mediaCarousel .carousel-caption p {
+    font-size: 0.85rem;
+  }
+
+  /* Stack footer content neatly on phones */
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* ---------- ACCESSIBILITY ---------- */
+/* Reduces animation for visitors who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================
+   Contact page
+   ========================= */
+
+.contact-hero {
+  padding: 5rem 1rem 7rem;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.35), transparent 60%),
+    #171923;
+}
+
+.contact-eyebrow {
+  margin-bottom: 0.75rem;
+  color: #b9b5ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contact-hero h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+
+.contact-hero > .container > p:last-child {
+  max-width: 600px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.1rem;
+}
+
+.contact-section {
+  position: relative;
+  margin-top: -3rem;
+  padding-bottom: 4rem;
+}
+
+.contact-info,
+.contact-form-card {
+  height: 100%;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: #fff;
+  border: 1px solid #e7eaf0;
+  border-radius: 1.2rem;
+  box-shadow: 0 1rem 3rem rgba(23, 25, 35, 0.08);
+}
+
+.contact-info {
+  color: #fff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(108, 99, 255, 0.28), transparent 35%),
+    #171923;
+  border-color: transparent;
+}
+
+.contact-info h2,
+.contact-form-card h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.contact-info > p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-detail {
+  margin-top: 1.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.contact-detail h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.contact-detail p,
+.contact-detail ul {
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.contact-detail ul {
+  padding-left: 1.2rem;
+}
+
+.contact-detail a {
+  color: #c7c3ff;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.contact-detail a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.contact-form-card > p {
+  color: #697386;
+}
+
+.contact-form-card .form-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+
+.contact-form-card .form-control,
+.contact-form-card .form-select {
+  min-height: 49px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #dce0e8;
+  border-radius: 0.65rem;
+}
+
+.contact-form-card .form-control::placeholder {
+  color: #98a1b2;
+}
+
+.contact-form-card .form-control:focus,
+.contact-form-card .form-select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 0.22rem rgba(108, 99, 255, 0.15);
+}
+
+.contact-form-card textarea.form-control {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-submit {
+  min-height: 52px;
+  border: 0;
+  border-radius: 0.65rem;
+  background: #6c63ff;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-submit:hover {
+  background: #5148df;
+  box-shadow: 0 0.5rem 1rem rgba(108, 99, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-bottom {
+  padding: 4rem 1rem;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.28), transparent 60%),
+    #171923;
+}
+
+.contact-bottom h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.contact-bottom p {
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 991.98px) {
+  .contact-section {
+    margin-top: -2rem;
+  }
+
+  .contact-info {
+    height: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .contact-hero {
+    padding: 3.5rem 1rem 5rem;
+  }
+
+  .contact-info,
+  .contact-form-card {
+    padding: 1.4rem;
+  }
+}
+
+
+/* ---------- SOCIAL ICON LINKS ---------- */
+/* Used on the Contact card and in the footer */
+
+.contact-social-icons,
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.contact-social-icons a,
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.15rem;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Contact card icons */
+.contact-social-icons a {
+  color: #4d45d8;
+  background: #f7f8fb;
+  border: 1px solid #e7eaf0;
+}
+
+.contact-social-icons a:hover,
+.contact-social-icons a:focus-visible {
+  color: #fff;
+  background: #4d45d8;
+  border-color: #4d45d8;
+  transform: translateY(-2px);
+}
+
+/* Footer icons */
+.footer-social a {
+  color: #adb5bd;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  color: #171923;
+  background: #fff;
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   Home page
+   ========================= */
+
+.home-hero {
+  padding: 4.5rem 0;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(108, 99, 255, 0.1), transparent 35%),
+    #fff;
+}
+
+.home-eyebrow {
+  margin-bottom: 0.6rem;
+  color: #6c63ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-hero h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+.home-intro {
+  max-width: 600px;
+  margin-bottom: 1.75rem;
+  color: #697386;
+  font-size: 1.15rem;
+}
+
+.home-carousel-section {
+  margin-top: 3rem;
+  margin-bottom: 4rem;
+}
+
+#mediaCarousel {
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #171923;
+  box-shadow: 0 1rem 2.5rem rgba(23, 25, 35, 0.12);
+}
+
+#mediaCarousel .carousel-item img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 38vw, 400px);
+  object-fit: cover;
+}
+
+#mediaCarousel .carousel-caption {
+  right: 8%;
+  bottom: 1.5rem;
+  left: 8%;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(16, 18, 26, 0.78);
+}
+
+#mediaCarousel .carousel-caption h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#mediaCarousel .carousel-caption p {
+  margin-bottom: 0;
+}
+
+.home-section {
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0.65rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.section-heading > p:last-child {
+  color: #697386;
+}
+
+.service-card {
+  overflow: hidden;
+  border: 1px solid #e7eaf0;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(23, 25, 35, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(23, 25, 35, 0.11);
+}
+
+.service-card .card-body {
+  padding: 1.5rem;
+}
+
+.service-card .card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.service-card .card-text {
+  color: #697386;
+}
+
+.service-card .card-footer {
+  padding: 0 1.5rem 1.5rem;
+  background: #fff;
+  border: 0;
+}
+
+.why-section {
+  padding: 5rem 0;
+  background: #fff;
+  border-top: 1px solid #e7eaf0;
+  border-bottom: 1px solid #e7eaf0;
+}
+
+.feature-card {
+  padding: 1.5rem;
+  background: #f7f8fb;
+  border: 1px solid #e7eaf0;
+  border-radius: 1rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.8rem 1.8rem rgba(23, 25, 35, 0.08);
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.feature-card p {
+  margin-bottom: 0;
+  color: #697386;
+}
+
+.home-cta {
+  padding: 4rem 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.28), transparent 60%),
+    #171923;
+}
+
+.home-cta h2 {
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.home-cta p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.site-footer {
+  padding: 3.5rem 0 1.25rem;
+  color: #adb5bd;
+  background: #10121a;
+}
+
+.site-footer h3 {
+  margin-bottom: 1rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.site-footer .footer-title {
+  font-size: 1.2rem;
+}
+
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer li {
+  margin-bottom: 0.45rem;
+}
+
+.site-footer a {
+  color: #adb5bd;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer hr {
+  margin: 2rem 0 1.25rem;
+  border-color: #3b3e48;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #adb5bd;
+  font-size: 0.85rem;
+}
+
+.footer-bottom a + a {
+  margin-left: 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .home-hero {
+    padding: 3.5rem 0;
+    text-align: center;
+  }
+
+  .home-intro {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .home-buttons {
+    justify-content: center;
+  }
+
+  #mediaCarousel .carousel-item img {
+    height: 240px;
+  }
+
+  #mediaCarousel .carousel-caption {
+    right: 12%;
+    bottom: 1rem;
+    left: 12%;
+    padding: 0.65rem;
+  }
+
+  #mediaCarousel .carousel-caption h2 {
+    font-size: 1rem;
+  }
+
+  #mediaCarousel .carousel-caption p {
+    font-size: 0.85rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==================================================
+   GALLERY PAGE
+   Change these styles to adjust the gallery's look.
+   ================================================== */
+
+
+/* ---------- GALLERY PAGE HEADING ---------- */
+.gallery-hero {
+  padding: 3.5rem 0;
+  background: #fff;
+  border-bottom: 1px solid #e7eaf0;
+}
+
+.gallery-eyebrow {
+  margin-bottom: 0.5rem;
+  color: #6c63ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gallery-hero h1 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+}
+
+.gallery-hero p:last-child {
+  margin-bottom: 0;
+  color: #697386;
+}
+
+
+/* ---------- GALLERY CONTENT ---------- */
+.gallery-main {
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.gallery-main .section-heading {
+  margin-bottom: 2rem;
+}
+
+.gallery-main .section-heading h2 {
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.gallery-main .section-heading p {
+  color: #697386;
+}
+
+
+/* ---------- FILTER BUTTONS AND PHOTO COUNT ---------- */
+.gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  min-height: 36px;
+}
+
+.filter-btn:focus-visible {
+  outline: 3px solid rgba(108, 99, 255, 0.5);
+  outline-offset: 2px;
+}
+
+
+/* ---------- GALLERY PHOTO CARDS ---------- */
+/*
+  Change aspect-ratio to adjust photo shape:
+  1 / 1 = square
+  4 / 3 = landscape
+  3 / 4 = portrait
+*/
+.phone-photo-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.8rem;
+  background: #e9ecef;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Photo fills the card without stretching */
+.phone-photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+/* Slight zoom when a visitor points at a photo */
+.phone-photo-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Dark label at the bottom of each photo */
+.phone-photo-label {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2.5rem 0.75rem 0.7rem;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 650;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+/* Show labels on hover and keyboard focus */
+.phone-photo-card:hover .phone-photo-label,
+.phone-photo-card:focus-visible .phone-photo-label {
+  opacity: 1;
+}
+
+/* Keyboard focus indicator */
+.phone-photo-card:focus-visible {
+  outline: 3px solid #6c63ff;
+  outline-offset: 3px;
+}
+
+/* Show labels on touch screens, where hover is not available */
+@media (hover: none) {
+  .phone-photo-label {
+    opacity: 1;
+  }
+}
+
+/* Hide filtered-out photos */
+.gallery-item[hidden] {
+  display: none !important;
+}
+
+
+/* ---------- LARGE PHOTO VIEWER ---------- */
+.gallery-modal {
+  color: #fff;
+  background: #10121a;
+  border: 1px solid #3b3e48;
+}
+
+.gallery-modal .modal-header,
+.gallery-modal .modal-footer {
+  border-color: #3b3e48;
+}
+
+.gallery-modal .modal-body {
+  padding: 0;
+  text-align: center;
+  background: #000;
+}
+
+#viewerImg {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.gallery-modal .modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#viewerDesc {
+  flex: 1;
+}
+
+
+/* ---------- SMALL SCREEN ADJUSTMENTS ---------- */
+@media (max-width: 575.98px) {
+  .gallery-hero {
+    padding: 2.75rem 0;
+  }
+
+  .gallery-main {
+    padding-top: 2rem;
+  }
+
+  .gallery-toolbar {
+    align-items: flex-start;
+  }
+
+  .gallery-toolbar .btn-group {
+    width: 100%;
+  }
+
+  .gallery-toolbar .btn-group .btn {
+    flex: 1;
+  }
+
+  .gallery-modal .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  #viewerDesc {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+
+/* ---------- REDUCED MOTION ---------- */
+/* Respect visitors who prefer fewer animations */
+@media (prefers-reduced-motion: reduce) {
+  .phone-photo-card img,
+  .phone-photo-label {
+    transition: none;
+  }
+}
+
+
+/* ==================================================
+   ABOUT PAGE
+   Change the values here to adjust the About page.
+   ================================================== */
+
+
+/* ---------- ABOUT PAGE INTRODUCTION ---------- */
+/* Main heading area at the top of the page */
+.about-hero {
+  padding: 3.5rem 0;
+  background: #fff;
+  border-bottom: 1px solid #e7eaf0;
+}
+
+.about-eyebrow {
+  margin-bottom: 0.5rem;
+  color: #6c63ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-hero h1 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+}
+
+.about-hero > .container > p:last-child {
+  max-width: 650px;
+  margin-bottom: 0;
+  color: #697386;
+  font-size: 1.1rem;
+}
+
+
+/* ---------- ABOUT TEXT AND SERVICE LIST ---------- */
+.about-intro-section {
+  padding: 4rem 0;
+  background: #fff;
+}
+
+.about-intro-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.about-intro-section p {
+  color: #697386;
+  line-height: 1.75;
+}
+
+/* Card containing the list of services */
+.about-skills-card {
+  padding: clamp(1.5rem, 4vw, 2rem);
+  background: #f7f8fb;
+  border: 1px solid #e7eaf0;
+  border-radius: 1rem;
+}
+
+.about-skills-card h2 {
+  font-size: 1.35rem;
+}
+
+/* List of services in the About section */
+.about-service-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-service-list li {
+  padding: 1rem 0;
+  color: #697386;
+  border-top: 1px solid #e2e5ec;
+}
+
+.about-service-list li:first-child {
+  border-top: 0;
+}
+
+.about-service-list strong {
+  color: #171923;
+}
+
+
+/* ---------- ABOUT PAGE SERVICE CARDS ---------- */
+.about-services-section {
+  padding: 5rem 0;
+  background: #f5f6fa;
+}
+
+.about-services-section .section-heading {
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+}
+
+.about-services-section .section-heading h2 {
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.about-services-section .section-heading > p:last-child {
+  color: #697386;
+}
+
+.about-service-card {
+  overflow: hidden;
+  border: 1px solid #e7eaf0;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(23, 25, 35, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.about-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(23, 25, 35, 0.11);
+}
+
+.about-service-card .card-body {
+  padding: 1.5rem;
+}
+
+.about-service-card .card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.about-service-card .card-text {
+  color: #697386;
+}
+
+.about-service-card .card-footer {
+  padding: 0 1.5rem 1.5rem;
+  background: #fff;
+  border: 0;
+}
+
+
+/* ---------- CONTACT INVITATION ---------- */
+.about-cta {
+  padding: 4rem 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.28), transparent 60%),
+    #171923;
+}
+
+.about-cta h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.about-cta p {
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* ---------- SMALL SCREEN SETTINGS ---------- */
+@media (max-width: 575.98px) {
+  .about-hero {
+    padding: 2.75rem 0;
+  }
+
+  .about-intro-section,
+  .about-services-section {
+    padding: 3rem 0;
+  }
+}
+
+
+/* ---------- REDUCED MOTION ---------- */
+/* Reduce card movement for visitors who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  .about-service-card {
+    transition: none;
+  }
+
+  .about-service-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ---------- PRIVACY AND TERMS PAGES ---------- */
+/* Controls the width, spacing, and readability of legal text */
+.legal-page {
+  max-width: 850px;
+  min-height: 65vh;
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+}
+
+.legal-page h1 {
+  margin-bottom: 0.5rem;
+  font-weight: 750;
+}
+
+.legal-page h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.legal-page p {
+  color: #4f5665;
+  line-height: 1.75;
+}
+
+
+/* ---------- CONTACT PAGE MESSAGE TIPS ---------- */
+/* A small helpful box that can be added to the existing Contact page */
+.contact-tips {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f7f8fb;
+  border: 1px solid #e7eaf0;
+  border-radius: 1rem;
+}
+
+.contact-tips h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.contact-tips p,
+.contact-tips li {
+  color: #697386;
+}
+
+.contact-tips ul {
+  margin-bottom: 1rem;
+  padding-left: 1.25rem;
+}
+
+.contact-tips a {
+  color: #4d45d8;
+  font-weight: 600;
+}
