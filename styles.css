@@ -1352,3 +1352,15 @@
   color: #4d45d8;
   font-weight: 600;
 }
+
+
+/* Add these 3 lines to your CSS file */
+@-webkit-keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
