@@ -141,39 +141,6 @@
                     <i class="bi bi-youtube"></i>
                   </a>
 
-                  <!-- Replace YOUR_INSTAGRAM_USERNAME with your real username -->
-                  <a
-                    href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                    title="Instagram"
-                  >
-                    <i class="bi bi-instagram"></i>
-                  </a>
-
-                  <!-- Replace YOUR_TIKTOK_USERNAME with your real username -->
-                  <a
-                    href="https://www.tiktok.com/@YOUR_TIKTOK_USERNAME"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="TikTok"
-                    title="TikTok"
-                  >
-                    <i class="bi bi-tiktok"></i>
-                  </a>
-
-                  <!-- Replace YOURNUMBER with your WhatsApp number, including
-                       country code. Remove +, spaces, and dashes. -->
-                  <a
-                    href="https://wa.me/YOURNUMBER"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="WhatsApp"
-                    title="WhatsApp"
-                  >
-                    <i class="bi bi-whatsapp"></i>
-                  </a>
                 </div>
               </div>
 
@@ -228,7 +195,11 @@
                 This form uses Formspree.
                 Check that this endpoint is active and connected to your email.
               -->
-              <form action="https://formspree.io/f/mwlvyeak" method="POST">
+              <form
+                id="projectEnquiryForm"
+                action="https://formspree.io/f/mwlvyeak"
+                method="POST"
+              >
                 <input
                   type="hidden"
                   name="_subject"
@@ -331,6 +302,12 @@
                 <p class="small text-muted text-center mt-3 mb-0">
                   Your message will be sent through the contact form.
                 </p>
+                <p
+                  id="projectEnquiryStatus"
+                  class="contact-form-status small text-center mt-3 mb-0"
+                  role="status"
+                  aria-live="polite"
+                ></p>
               </form>
             </div>
           </div>
@@ -431,39 +408,6 @@
               <i class="bi bi-youtube"></i>
             </a>
 
-            <!-- Replace YOUR_INSTAGRAM_USERNAME with your real username -->
-            <a
-              href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              title="Instagram"
-            >
-              <i class="bi bi-instagram"></i>
-            </a>
-
-            <!-- Replace YOUR_TIKTOK_USERNAME with your real username -->
-            <a
-              href="https://www.tiktok.com/@YOUR_TIKTOK_USERNAME"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="TikTok"
-              title="TikTok"
-            >
-              <i class="bi bi-tiktok"></i>
-            </a>
-
-            <!-- Replace YOURNUMBER with your WhatsApp number, including
-                 country code. Remove +, spaces, and dashes. -->
-            <a
-              href="https://wa.me/YOURNUMBER"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              title="WhatsApp"
-            >
-              <i class="bi bi-whatsapp"></i>
-            </a>
           </div>
 
           <ul class="list-unstyled small mt-3">

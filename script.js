@@ -123,6 +123,43 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ===== 4. GALLERY FILTERS AND PHOTO VIEWER ===== */
 document.addEventListener("DOMContentLoaded", () => {
+  const enquiryForm = document.getElementById("projectEnquiryForm");
+  const enquiryStatus = document.getElementById("projectEnquiryStatus");
+
+  if (enquiryForm && enquiryStatus) {
+    enquiryForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const submitButton = enquiryForm.querySelector('button[type="submit"]');
+      const originalLabel = submitButton.textContent;
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      enquiryStatus.textContent = "";
+
+      try {
+        const response = await fetch(enquiryForm.action, {
+          method: "POST",
+          body: new FormData(enquiryForm),
+          headers: { Accept: "application/json" },
+        });
+
+        if (!response.ok) {
+          throw new Error("The form could not be submitted.");
+        }
+
+        enquiryForm.reset();
+        enquiryStatus.textContent =
+          "Thanks — your project enquiry has been sent.";
+      } catch (error) {
+        enquiryStatus.textContent =
+          "Sorry, the message could not be sent. Please email us directly.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalLabel;
+      }
+    });
+  }
+
   const modalElement = document.getElementById("photoViewerModal");
   if (!modalElement) return; // Skip on pages without the gallery
 
