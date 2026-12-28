@@ -634,6 +634,11 @@ body {
    6. CONTACT PAGE
    ================================================== */
 
+/* Keeps the contact-page brand readable beside the language and menu controls */
+.contact-navbar .navbar-brand {
+  white-space: nowrap;
+}
+
 /* ---------- Contact Hero ---------- */
 
 /* Dark header banner at the top of contact.html */
@@ -1131,6 +1136,20 @@ body {
 
 /* ---------- Small Mobile Phones (screens 575px wide or smaller) ---------- */
 @media (max-width: 575.98px) {
+  .contact-navbar .container {
+    flex-wrap: wrap;
+  }
+
+  .contact-navbar .navbar-brand {
+    max-width: 100%;
+    font-size: clamp(1rem, 4.6vw, 1.25rem);
+  }
+
+  .contact-nav-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
   /* Reduces header padding on Gallery and About pages on small phones */
   .gallery-hero,
   .about-hero {
