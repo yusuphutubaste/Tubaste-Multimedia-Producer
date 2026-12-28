@@ -27,7 +27,7 @@
 
 /* Controls the short subtitle paragraph below each section heading */
 .section-heading > p:last-child {
-  color: #697386; /* Muted gray text color */
+  color: #4f5665; /* Readable muted text color */
 }
 
 /* Small uppercase accent label shown above main page headings */
@@ -35,7 +35,7 @@
 .gallery-eyebrow,
 .about-eyebrow {
   margin-bottom: 0.5rem;
-  color: #5148df; /* Main purple brand accent color */
+  color: #4038bd; /* Main purple brand accent color */
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -270,7 +270,7 @@ body {
 /* Feature box paragraph text */
 .feature-card p {
   margin-bottom: 0;
-  color: #4f5665;
+  color: #343b48;
 }
 
 /* ---------- Home Bottom Call-to-Action ---------- */
@@ -496,7 +496,7 @@ body {
 .about-hero > .container > p:last-child {
   max-width: 650px;
   margin-bottom: 0;
-  color: #697386;
+  color: #4f5665;
   font-size: 1.1rem;
 }
 
@@ -518,7 +518,7 @@ body {
 
 /* Bio paragraph text color and line spacing */
 .about-intro-section p {
-  color: #697386;
+  color: #4f5665;
   line-height: 1.75;
 }
 
@@ -545,7 +545,7 @@ body {
 /* Individual rows inside the skills card with divider lines */
 .about-service-list li {
   padding: 1rem 0;
-  color: #4f5665;
+  color: #343b48;
   border-top: 1px solid #e2e5ec;
 }
 
@@ -595,7 +595,7 @@ body {
 
 /* Description text inside About service cards */
 .about-service-card .card-text {
-  color: #697386;
+  color: #4f5665;
 }
 
 /* Footer button area inside About service cards */
