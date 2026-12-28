@@ -1,604 +1,125 @@
+/* ==========================================================================
+   TUBASTE MULTIMEDIA PRODUCER — MAIN STYLESHEET (styles.css)
+   
+   HOW TO USE THIS FILE:
+   - Every section and every single style rule has its own comment above it.
+   - Change colors (like #6c63ff), sizes (like 1.5rem or 400px), or spacing
+     (padding / margin) whenever you want to adjust how a part looks.
+   ========================================================================== */
+
+
 /* ==================================================
-   HOME PAGE STYLES
-   Change the values in each section to customize it.
+   1. SHARED HEADINGS, LABELS & ANIMATIONS
    ================================================== */
 
-
-/* ---------- HERO / TOP INTRO ---------- */
-/*
-  Change padding to make this area taller or shorter.
-  Change the background color or gradient to change its look.
-*/
-.home-hero {
-  padding: 4.5rem 0;
-  background:
-    radial-gradient(ellipse at 85% 15%, rgba(108, 99, 255, 0.1), transparent 35%),
-    #fff;
-}
-
-/* Small label above the main heading */
-.home-eyebrow {
-  margin-bottom: 0.6rem;
-  color: #6c63ff; /* Change the accent color here */
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* Main page title */
-.home-hero h1 {
-  margin-bottom: 0.75rem;
-  font-size: clamp(3rem, 8vw, 5rem); /* Minimum, responsive size, maximum */
-  font-weight: 750;
-  letter-spacing: -0.06em;
-}
-
-/* Short description under the main title */
-.home-intro {
-  max-width: 600px; /* Change this to make the text line wider or narrower */
-  margin-bottom: 1.75rem;
-  color: #697386;
-  font-size: 1.15rem;
-}
-
-
-/* ---------- IMAGE CAROUSEL ---------- */
-/*
-  max-width controls how wide the carousel can get.
-  Reduce it if you want the pictures smaller on large screens.
-*/
-.home-carousel-section {
-  margin-top: 3rem;
-  margin-bottom: 4rem;
-}
-
-#mediaCarousel {
-  max-width: 1000px; /* Change this to make the carousel narrower or wider */
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: #171923;
-  box-shadow: 0 1rem 2.5rem rgba(23, 25, 35, 0.12);
-}
-
-/*
-  Image height:
-  clamp(minimum, responsive size, maximum).
-  Change 400px to make desktop images shorter or taller.
-*/
-#mediaCarousel .carousel-item img {
-  display: block;
-  width: 100%;
-  height: clamp(220px, 38vw, 400px);
-  object-fit: cover; /* Crops images neatly without stretching them */
-}
-
-/* Text box shown over each carousel image */
-#mediaCarousel .carousel-caption {
-  right: 8%;
-  bottom: 1.5rem;
-  left: 8%;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  background: rgba(16, 18, 26, 0.78);
-}
-
-#mediaCarousel .carousel-caption h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-#mediaCarousel .carousel-caption p {
-  margin-bottom: 0;
-}
-
-
-/* ---------- SECTION HEADINGS ---------- */
-/* Space around the services section */
-.home-section {
-  padding-top: 2rem;
-  padding-bottom: 5rem;
-}
-
-/* Width and spacing for section title and introduction */
+/* Controls the width and bottom spacing of section titles across all pages */
 .section-heading {
-  max-width: 650px;
+  max-width: 650px; /* Increase for wider title text, decrease for narrower */
   margin: 0 auto 2.5rem;
 }
 
-/* Section titles */
+/* Controls the main title inside each section heading */
 .section-heading h2 {
   margin-bottom: 0.65rem;
   font-weight: 750;
   letter-spacing: -0.04em;
 }
 
-/* Short text below section titles */
+/* Controls the short subtitle paragraph below each section heading */
 .section-heading > p:last-child {
-  color: #697386;
+  color: #697386; /* Muted gray text color */
 }
 
-
-/* ---------- SERVICE CARDS ---------- */
-/* Card shape, border, shadow, and hover movement */
-.service-card {
-  overflow: hidden;
-  border: 1px solid #e7eaf0;
-  border-radius: 1rem;
-  box-shadow: 0 0.5rem 1.5rem rgba(23, 25, 35, 0.06);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-/* Card lift when someone points at it */
-.service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 1rem 2rem rgba(23, 25, 35, 0.11);
-}
-
-/* Space inside each service card */
-.service-card .card-body {
-  padding: 1.5rem;
-}
-
-/* Service card titles */
-.service-card .card-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-/* Service card descriptions */
-.service-card .card-text {
-  color: #697386;
-}
-
-/* Space around the button at the bottom of each card */
-.service-card .card-footer {
-  padding: 0 1.5rem 1.5rem;
-  background: #fff;
-  border: 0;
-}
-
-
-/* ---------- WHY WORK WITH ME CARDS ---------- */
-/* Background and spacing for the whole section */
-.why-section {
-  padding: 5rem 0;
-  background: #fff;
-  border-top: 1px solid #e7eaf0;
-  border-bottom: 1px solid #e7eaf0;
-}
-
-/* Individual feature cards */
-.feature-card {
-  padding: 1.5rem;
-  background: #f7f8fb;
-  border: 1px solid #e7eaf0;
-  border-radius: 1rem;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-/* Small lift when hovering over a feature card */
-.feature-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0.8rem 1.8rem rgba(23, 25, 35, 0.08);
-}
-
-/* Feature card headings */
-.feature-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-/* Feature card descriptions */
-.feature-card p {
-  margin-bottom: 0;
-  color: #697386;
-}
-
-
-/* ---------- BOTTOM CONTACT SECTION ---------- */
-.home-cta {
-  padding: 4rem 0;
-  color: #fff;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.28), transparent 60%),
-    #171923;
-}
-
-.home-cta h2 {
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.home-cta p {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-
-/* ---------- FOOTER ---------- */
-.site-footer {
-  padding: 3.5rem 0 1.25rem;
-  color: #adb5bd;
-  background: #10121a;
-}
-
-.site-footer h3 {
-  margin-bottom: 1rem;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.site-footer .footer-title {
-  font-size: 1.2rem;
-}
-
-.site-footer ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-footer li {
-  margin-bottom: 0.45rem;
-}
-
-.site-footer a {
-  color: #adb5bd;
-  text-decoration: none;
-}
-
-.site-footer a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-
-.site-footer hr {
-  margin: 2rem 0 1.25rem;
-  border-color: #3b3e48;
-}
-
-/* Copyright and policy links at the bottom */
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: #adb5bd;
-  font-size: 0.85rem;
-}
-
-.footer-bottom a + a {
-  margin-left: 1rem;
-}
-
-
-/* ---------- PHONE / SMALL SCREEN STYLES ---------- */
-@media (max-width: 767.98px) {
-  /* Center the hero text and buttons on phones */
-  .home-hero {
-    padding: 3.5rem 0;
-    text-align: center;
-  }
-
-  .home-intro {
-    margin-right: auto;
-    margin-left: auto;
-  }
-
-  .home-buttons {
-    justify-content: center;
-  }
-
-  /* Carousel image height on phones.
-     Change 240px to make phone images shorter or taller. */
-  #mediaCarousel .carousel-item img {
-    height: 240px;
-  }
-
-  /* Make the image caption smaller on phones */
-  #mediaCarousel .carousel-caption {
-    right: 12%;
-    bottom: 1rem;
-    left: 12%;
-    padding: 0.65rem;
-  }
-
-  #mediaCarousel .carousel-caption h2 {
-    font-size: 1rem;
-  }
-
-  #mediaCarousel .carousel-caption p {
-    font-size: 0.85rem;
-  }
-
-  /* Stack footer content neatly on phones */
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-
-/* ---------- ACCESSIBILITY ---------- */
-/* Reduces animation for visitors who prefer less motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
-
-
-/* =========================
-   Contact page
-   ========================= */
-
-.contact-hero {
-  padding: 5rem 1rem 7rem;
-  color: #fff;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.35), transparent 60%),
-    #171923;
-}
-
-.contact-eyebrow {
-  margin-bottom: 0.75rem;
-  color: #b9b5ff;
+/* Small uppercase accent label shown above main page headings */
+.home-eyebrow,
+.gallery-eyebrow,
+.about-eyebrow {
+  margin-bottom: 0.5rem;
+  color: #6c63ff; /* Main purple brand accent color */
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.contact-hero h1 {
-  margin-bottom: 1rem;
-  font-size: clamp(2.6rem, 7vw, 4.5rem);
-  font-weight: 750;
-  letter-spacing: -0.06em;
-  line-height: 1.05;
+/* Smooth fade-in animation keyframes (for Safari/older browsers) */
+@-webkit-keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.contact-hero > .container > p:last-child {
-  max-width: 600px;
-  margin: 0 auto;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1.1rem;
+/* Smooth fade-in animation keyframes (standard) */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.contact-section {
-  position: relative;
-  margin-top: -3rem;
-  padding-bottom: 4rem;
-}
 
-.contact-info,
-.contact-form-card {
-  height: 100%;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  background: #fff;
-  border: 1px solid #e7eaf0;
-  border-radius: 1.2rem;
-  box-shadow: 0 1rem 3rem rgba(23, 25, 35, 0.08);
-}
+/* ==================================================
+   2. LANGUAGE SWITCHER & HIDDEN GOOGLE TRANSLATE
+   ================================================== */
 
-.contact-info {
+/* Custom language dropdown (#langSwitch) inside the top navigation bar */
+#langSwitch {
+  min-width: 78px; /* Minimum width of the language box */
   color: #fff;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(108, 99, 255, 0.28), transparent 35%),
-    #171923;
-  border-color: transparent;
-}
-
-.contact-info h2,
-.contact-form-card h2 {
-  margin-bottom: 0.75rem;
-  font-size: 1.65rem;
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.contact-info > p {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.contact-detail {
-  margin-top: 1.6rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.contact-detail h3 {
-  margin-bottom: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
-.contact-detail p,
-.contact-detail ul {
-  margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.contact-detail ul {
-  padding-left: 1.2rem;
-}
-
-.contact-detail a {
-  color: #c7c3ff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0.45rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  overflow-wrap: anywhere;
-  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.contact-detail a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-
-.contact-form-card > p {
-  color: #697386;
-}
-
-.contact-form-card .form-label {
-  margin-bottom: 0.4rem;
-  font-size: 0.93rem;
-  font-weight: 650;
-}
-
-.contact-form-card .form-control,
-.contact-form-card .form-select {
-  min-height: 49px;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid #dce0e8;
-  border-radius: 0.65rem;
-}
-
-.contact-form-card .form-control::placeholder {
-  color: #98a1b2;
-}
-
-.contact-form-card .form-control:focus,
-.contact-form-card .form-select:focus {
-  border-color: #6c63ff;
-  box-shadow: 0 0 0 0.22rem rgba(108, 99, 255, 0.15);
-}
-
-.contact-form-card textarea.form-control {
-  min-height: 150px;
-  resize: vertical;
-}
-
-.contact-submit {
-  min-height: 52px;
-  border: 0;
-  border-radius: 0.65rem;
-  background: #6c63ff;
-  font-weight: 700;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.contact-submit:hover {
-  background: #5148df;
-  box-shadow: 0 0.5rem 1rem rgba(108, 99, 255, 0.22);
-  transform: translateY(-2px);
-}
-
-.contact-honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.contact-bottom {
-  padding: 4rem 1rem;
-  color: #fff;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.28), transparent 60%),
-    #171923;
-}
-
-.contact-bottom h2 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.contact-bottom p {
-  margin-bottom: 1.5rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-@media (max-width: 991.98px) {
-  .contact-section {
-    margin-top: -2rem;
-  }
-
-  .contact-info {
-    height: auto;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .contact-hero {
-    padding: 3.5rem 1rem 5rem;
-  }
-
-  .contact-info,
-  .contact-form-card {
-    padding: 1.4rem;
-  }
-}
-
-
-/* ---------- SOCIAL ICON LINKS ---------- */
-/* Used on the Contact card and in the footer */
-
-.contact-social-icons,
-.footer-social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.contact-social-icons a,
-.footer-social a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 1.15rem;
-  border-radius: 50%;
-  text-decoration: none;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-/* Contact card icons */
-.contact-social-icons a {
-  color: #4d45d8;
-  background: #f7f8fb;
-  border: 1px solid #e7eaf0;
-}
-
-.contact-social-icons a:hover,
-.contact-social-icons a:focus-visible {
-  color: #fff;
-  background: #4d45d8;
-  border-color: #4d45d8;
-  transform: translateY(-2px);
-}
-
-/* Footer icons */
-.footer-social a {
-  color: #adb5bd;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.footer-social a:hover,
-.footer-social a:focus-visible {
-  color: #171923;
-  background: #fff;
+/* White border highlight when hovering over the language dropdown */
+#langSwitch:hover {
   border-color: #fff;
-  transform: translateY(-2px);
+}
+
+/* Purple glow border when the language dropdown is clicked or selected */
+#langSwitch:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 0.22rem rgba(108, 99, 255, 0.35);
+}
+
+/* Dark background and white text for each language option in the list */
+#langSwitch option {
+  color: #fff;
+  background-color: #171923;
+}
+
+/* Completely hides Google Translate's default top bar, popups, and spinner */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-spinner-pos {
+  display: none !important;
+}
+
+/* Stops Google Translate from pushing your top navbar down by 40px */
+html,
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+/* Removes the yellow background highlight when hovering over translated words */
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
 
-/* =========================
-   Home page
-   ========================= */
+/* ==================================================
+   3. HOME PAGE
+   ================================================== */
 
+/* ---------- Hero / Top Intro ---------- */
+
+/* Top banner section on index.html (change padding to make taller/shorter) */
 .home-hero {
   padding: 4.5rem 0;
   background:
@@ -606,22 +127,15 @@
     #fff;
 }
 
-.home-eyebrow {
-  margin-bottom: 0.6rem;
-  color: #6c63ff;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
+/* Main "Tubaste Multimedia Producer" title on the Home page */
 .home-hero h1 {
   margin-bottom: 0.75rem;
-  font-size: clamp(3rem, 8vw, 5rem);
+  font-size: clamp(3rem, 8vw, 5rem); /* Scales from 3rem on phone to 5rem on desktop */
   font-weight: 750;
   letter-spacing: -0.06em;
 }
 
+/* Short intro paragraph under the Home page main title */
 .home-intro {
   max-width: 600px;
   margin-bottom: 1.75rem;
@@ -629,13 +143,17 @@
   font-size: 1.15rem;
 }
 
+/* ---------- Image Carousel ---------- */
+
+/* Outer spacing above and below the Home page image slideshow */
 .home-carousel-section {
   margin-top: 3rem;
   margin-bottom: 4rem;
 }
 
+/* Slideshow box width, rounded corners, and shadow */
 #mediaCarousel {
-  max-width: 1000px;
+  max-width: 1000px; /* Reduce to make the slideshow narrower on big screens */
   margin: 0 auto;
   overflow: hidden;
   border-radius: 1rem;
@@ -643,6 +161,7 @@
   box-shadow: 0 1rem 2.5rem rgba(23, 25, 35, 0.12);
 }
 
+/* Slideshow photo height and cropping (change 400px to make taller/shorter) */
 #mediaCarousel .carousel-item img {
   display: block;
   width: 100%;
@@ -650,6 +169,7 @@
   object-fit: cover;
 }
 
+/* Dark transparent caption box sitting over each slideshow image */
 #mediaCarousel .carousel-caption {
   right: 8%;
   bottom: 1.5rem;
@@ -659,35 +179,26 @@
   background: rgba(16, 18, 26, 0.78);
 }
 
+/* Heading text inside each slideshow caption box */
 #mediaCarousel .carousel-caption h2 {
   font-size: 1.25rem;
   font-weight: 700;
 }
 
+/* Paragraph text inside each slideshow caption box */
 #mediaCarousel .carousel-caption p {
   margin-bottom: 0;
 }
 
+/* ---------- Services Section & Cards ---------- */
+
+/* Top and bottom spacing around the "My Services" section */
 .home-section {
   padding-top: 2rem;
   padding-bottom: 5rem;
 }
 
-.section-heading {
-  max-width: 650px;
-  margin: 0 auto 2.5rem;
-}
-
-.section-heading h2 {
-  margin-bottom: 0.65rem;
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.section-heading > p:last-child {
-  color: #697386;
-}
-
+/* Individual service card border, rounded corners, and hover animation */
 .service-card {
   overflow: hidden;
   border: 1px solid #e7eaf0;
@@ -696,30 +207,38 @@
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+/* Slight upward lift when pointing at a service card */
 .service-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 1rem 2rem rgba(23, 25, 35, 0.11);
 }
 
+/* Inner padding inside each service card */
 .service-card .card-body {
   padding: 1.5rem;
 }
 
+/* Service card title (Video Editing, Music and Audio, etc.) */
 .service-card .card-title {
   font-size: 1.15rem;
   font-weight: 700;
 }
 
+/* Service card description text */
 .service-card .card-text {
   color: #697386;
 }
 
+/* Bottom area holding the "Ask About..." button inside each service card */
 .service-card .card-footer {
   padding: 0 1.5rem 1.5rem;
   background: #fff;
   border: 0;
 }
 
+/* ---------- Why Work With Me Section ---------- */
+
+/* White section with top/bottom borders for "Why Work With Me?" */
 .why-section {
   padding: 5rem 0;
   background: #fff;
@@ -727,6 +246,7 @@
   border-bottom: 1px solid #e7eaf0;
 }
 
+/* Soft gray boxes inside "Why Work With Me?" */
 .feature-card {
   padding: 1.5rem;
   background: #f7f8fb;
@@ -735,21 +255,27 @@
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+/* Slight upward lift when pointing at a feature box */
 .feature-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 0.8rem 1.8rem rgba(23, 25, 35, 0.08);
 }
 
+/* Feature box title */
 .feature-card h3 {
   font-size: 1.1rem;
   font-weight: 700;
 }
 
+/* Feature box paragraph text */
 .feature-card p {
   margin-bottom: 0;
   color: #697386;
 }
 
+/* ---------- Home Bottom Call-to-Action ---------- */
+
+/* Dark banner above the footer ("Have a Project in Mind?") */
 .home-cta {
   padding: 4rem 0;
   color: #fff;
@@ -758,145 +284,32 @@
     #171923;
 }
 
+/* Heading inside the Home bottom banner */
 .home-cta h2 {
   font-weight: 750;
   letter-spacing: -0.04em;
 }
 
+/* Subtitle text inside the Home bottom banner */
 .home-cta p {
   color: rgba(255, 255, 255, 0.75);
 }
 
-.site-footer {
-  padding: 3.5rem 0 1.25rem;
-  color: #adb5bd;
-  background: #10121a;
-}
-
-.site-footer h3 {
-  margin-bottom: 1rem;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.site-footer .footer-title {
-  font-size: 1.2rem;
-}
-
-.site-footer ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-footer li {
-  margin-bottom: 0.45rem;
-}
-
-.site-footer a {
-  color: #adb5bd;
-  text-decoration: none;
-}
-
-.site-footer a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-
-.site-footer hr {
-  margin: 2rem 0 1.25rem;
-  border-color: #3b3e48;
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: #adb5bd;
-  font-size: 0.85rem;
-}
-
-.footer-bottom a + a {
-  margin-left: 1rem;
-}
-
-@media (max-width: 767.98px) {
-  .home-hero {
-    padding: 3.5rem 0;
-    text-align: center;
-  }
-
-  .home-intro {
-    margin-right: auto;
-    margin-left: auto;
-  }
-
-  .home-buttons {
-    justify-content: center;
-  }
-
-  #mediaCarousel .carousel-item img {
-    height: 240px;
-  }
-
-  #mediaCarousel .carousel-caption {
-    right: 12%;
-    bottom: 1rem;
-    left: 12%;
-    padding: 0.65rem;
-  }
-
-  #mediaCarousel .carousel-caption h2 {
-    font-size: 1rem;
-  }
-
-  #mediaCarousel .carousel-caption p {
-    font-size: 0.85rem;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
 
 /* ==================================================
-   GALLERY PAGE
-   Change these styles to adjust the gallery's look.
+   4. GALLERY PAGE
    ================================================== */
 
+/* ---------- Gallery Header ---------- */
 
-/* ---------- GALLERY PAGE HEADING ---------- */
+/* Top header area on gallery.html */
 .gallery-hero {
   padding: 3.5rem 0;
   background: #fff;
   border-bottom: 1px solid #e7eaf0;
 }
 
-.gallery-eyebrow {
-  margin-bottom: 0.5rem;
-  color: #6c63ff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
+/* Main "My Work" title on gallery.html */
 .gallery-hero h1 {
   margin-bottom: 0.4rem;
   font-size: clamp(2.5rem, 6vw, 4rem);
@@ -904,33 +317,26 @@
   letter-spacing: -0.05em;
 }
 
+/* Subtitle under "My Work" on gallery.html */
 .gallery-hero p:last-child {
   margin-bottom: 0;
   color: #697386;
 }
 
+/* ---------- Gallery Content & Filter Toolbar ---------- */
 
-/* ---------- GALLERY CONTENT ---------- */
+/* Main spacing around the gallery grid */
 .gallery-main {
   padding-top: 3rem;
   padding-bottom: 2rem;
 }
 
+/* Space below the "Project Gallery" heading */
 .gallery-main .section-heading {
   margin-bottom: 2rem;
 }
 
-.gallery-main .section-heading h2 {
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.gallery-main .section-heading p {
-  color: #697386;
-}
-
-
-/* ---------- FILTER BUTTONS AND PHOTO COUNT ---------- */
+/* Row holding the filter buttons (All, Video, Audio, Design) and photo count */
 .gallery-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -940,23 +346,20 @@
   margin-bottom: 1rem;
 }
 
+/* Minimum touch height for category filter buttons */
 .filter-btn {
   min-height: 36px;
 }
 
+/* Purple keyboard focus outline on filter buttons */
 .filter-btn:focus-visible {
   outline: 3px solid rgba(108, 99, 255, 0.5);
   outline-offset: 2px;
 }
 
+/* ---------- Gallery Photo Cards ---------- */
 
-/* ---------- GALLERY PHOTO CARDS ---------- */
-/*
-  Change aspect-ratio to adjust photo shape:
-  1 / 1 = square
-  4 / 3 = landscape
-  3 / 4 = portrait
-*/
+/* Square photo tile button (change aspect-ratio to 4 / 3 for wide or 3 / 4 for tall) */
 .phone-photo-card {
   position: relative;
   display: block;
@@ -971,7 +374,7 @@
   text-align: left;
 }
 
-/* Photo fills the card without stretching */
+/* Image inside each gallery tile */
 .phone-photo-card img {
   display: block;
   width: 100%;
@@ -980,12 +383,12 @@
   transition: transform 220ms ease;
 }
 
-/* Slight zoom when a visitor points at a photo */
+/* Gentle zoom effect when pointing at a gallery photo */
 .phone-photo-card:hover img {
   transform: scale(1.05);
 }
 
-/* Dark label at the bottom of each photo */
+/* Dark title gradient bar at the bottom of each gallery photo */
 .phone-photo-label {
   position: absolute;
   right: 0;
@@ -1000,49 +403,53 @@
   transition: opacity 180ms ease;
 }
 
-/* Show labels on hover and keyboard focus */
+/* Reveals the photo title when hovering or tabbing onto a photo */
 .phone-photo-card:hover .phone-photo-label,
 .phone-photo-card:focus-visible .phone-photo-label {
   opacity: 1;
 }
 
-/* Keyboard focus indicator */
+/* Purple outline when selecting a photo with the keyboard */
 .phone-photo-card:focus-visible {
   outline: 3px solid #6c63ff;
   outline-offset: 3px;
 }
 
-/* Show labels on touch screens, where hover is not available */
+/* Always shows photo labels on touchscreens (phones/tablets without hover) */
 @media (hover: none) {
   .phone-photo-label {
     opacity: 1;
   }
 }
 
-/* Hide filtered-out photos */
+/* Hides gallery items that do not match the selected category filter */
 .gallery-item[hidden] {
   display: none !important;
 }
 
+/* ---------- Large Photo Viewer Modal ---------- */
 
-/* ---------- LARGE PHOTO VIEWER ---------- */
+/* Dark popup dialog when clicking a photo to view it full size */
 .gallery-modal {
   color: #fff;
   background: #10121a;
   border: 1px solid #3b3e48;
 }
 
+/* Divider lines inside the photo viewer popup */
 .gallery-modal .modal-header,
 .gallery-modal .modal-footer {
   border-color: #3b3e48;
 }
 
+/* Black background behind the full-size photo */
 .gallery-modal .modal-body {
   padding: 0;
   text-align: center;
   background: #000;
 }
 
+/* Full-size image sizing so it fits neatly on screen without cropping */
 #viewerImg {
   display: block;
   width: 100%;
@@ -1050,6 +457,7 @@
   object-fit: contain;
 }
 
+/* Layout for Previous button, description text, and Next button */
 .gallery-modal .modal-footer {
   display: flex;
   justify-content: space-between;
@@ -1057,77 +465,26 @@
   gap: 0.75rem;
 }
 
+/* Allows the photo description text to fill the center space in the modal footer */
 #viewerDesc {
   flex: 1;
 }
 
 
-/* ---------- SMALL SCREEN ADJUSTMENTS ---------- */
-@media (max-width: 575.98px) {
-  .gallery-hero {
-    padding: 2.75rem 0;
-  }
-
-  .gallery-main {
-    padding-top: 2rem;
-  }
-
-  .gallery-toolbar {
-    align-items: flex-start;
-  }
-
-  .gallery-toolbar .btn-group {
-    width: 100%;
-  }
-
-  .gallery-toolbar .btn-group .btn {
-    flex: 1;
-  }
-
-  .gallery-modal .modal-footer {
-    flex-wrap: wrap;
-  }
-
-  #viewerDesc {
-    order: 3;
-    flex-basis: 100%;
-  }
-}
-
-
-/* ---------- REDUCED MOTION ---------- */
-/* Respect visitors who prefer fewer animations */
-@media (prefers-reduced-motion: reduce) {
-  .phone-photo-card img,
-  .phone-photo-label {
-    transition: none;
-  }
-}
-
-
 /* ==================================================
-   ABOUT PAGE
-   Change the values here to adjust the About page.
+   5. ABOUT PAGE
    ================================================== */
 
+/* ---------- About Header ---------- */
 
-/* ---------- ABOUT PAGE INTRODUCTION ---------- */
-/* Main heading area at the top of the page */
+/* Top header banner on about.html */
 .about-hero {
   padding: 3.5rem 0;
   background: #fff;
   border-bottom: 1px solid #e7eaf0;
 }
 
-.about-eyebrow {
-  margin-bottom: 0.5rem;
-  color: #6c63ff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
+/* Main title on about.html */
 .about-hero h1 {
   margin-bottom: 0.6rem;
   font-size: clamp(2.5rem, 6vw, 4rem);
@@ -1135,6 +492,7 @@
   letter-spacing: -0.05em;
 }
 
+/* Intro paragraph under the About page main title */
 .about-hero > .container > p:last-child {
   max-width: 650px;
   margin-bottom: 0;
@@ -1142,13 +500,15 @@
   font-size: 1.1rem;
 }
 
+/* ---------- About Bio & Skills Card ---------- */
 
-/* ---------- ABOUT TEXT AND SERVICE LIST ---------- */
+/* White section holding your story and skills card */
 .about-intro-section {
   padding: 4rem 0;
   background: #fff;
 }
 
+/* Heading inside the About bio section */
 .about-intro-section h2 {
   margin-bottom: 1rem;
   font-size: 1.8rem;
@@ -1156,12 +516,13 @@
   letter-spacing: -0.04em;
 }
 
+/* Bio paragraph text color and line spacing */
 .about-intro-section p {
   color: #697386;
   line-height: 1.75;
 }
 
-/* Card containing the list of services */
+/* Soft gray box listing your core skills/services on about.html */
 .about-skills-card {
   padding: clamp(1.5rem, 4vw, 2rem);
   background: #f7f8fb;
@@ -1169,52 +530,44 @@
   border-radius: 1rem;
 }
 
+/* Heading inside the About skills card */
 .about-skills-card h2 {
   font-size: 1.35rem;
 }
 
-/* List of services in the About section */
+/* Removes default bullets from the skills list */
 .about-service-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Individual rows inside the skills card with divider lines */
 .about-service-list li {
   padding: 1rem 0;
   color: #697386;
   border-top: 1px solid #e2e5ec;
 }
 
+/* Removes the top border line above the very first skill item */
 .about-service-list li:first-child {
   border-top: 0;
 }
 
+/* Bold dark title for each skill item */
 .about-service-list strong {
   color: #171923;
 }
 
+/* ---------- About Service Cards ---------- */
 
-/* ---------- ABOUT PAGE SERVICE CARDS ---------- */
+/* Light gray background section for the detailed service cards on about.html */
 .about-services-section {
   padding: 5rem 0;
   background: #f5f6fa;
 }
 
-.about-services-section .section-heading {
-  max-width: 650px;
-  margin: 0 auto 2.5rem;
-}
-
-.about-services-section .section-heading h2 {
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.about-services-section .section-heading > p:last-child {
-  color: #697386;
-}
-
+/* Individual service card styling on about.html */
 .about-service-card {
   overflow: hidden;
   border: 1px solid #e7eaf0;
@@ -1223,32 +576,38 @@
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+/* Upward hover lift on About service cards */
 .about-service-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 1rem 2rem rgba(23, 25, 35, 0.11);
 }
 
+/* Inner padding of About service cards */
 .about-service-card .card-body {
   padding: 1.5rem;
 }
 
+/* Title inside About service cards */
 .about-service-card .card-title {
   font-size: 1.2rem;
   font-weight: 700;
 }
 
+/* Description text inside About service cards */
 .about-service-card .card-text {
   color: #697386;
 }
 
+/* Footer button area inside About service cards */
 .about-service-card .card-footer {
   padding: 0 1.5rem 1.5rem;
   background: #fff;
   border: 0;
 }
 
+/* ---------- About Call-to-Action ---------- */
 
-/* ---------- CONTACT INVITATION ---------- */
+/* Dark bottom banner on about.html */
 .about-cta {
   padding: 4rem 0;
   color: #fff;
@@ -1257,73 +616,217 @@
     #171923;
 }
 
+/* Heading inside the About bottom banner */
 .about-cta h2 {
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 750;
   letter-spacing: -0.04em;
 }
 
+/* Subtitle inside the About bottom banner */
 .about-cta p {
   margin-bottom: 1.5rem;
   color: rgba(255, 255, 255, 0.75);
 }
 
 
-/* ---------- SMALL SCREEN SETTINGS ---------- */
-@media (max-width: 575.98px) {
-  .about-hero {
-    padding: 2.75rem 0;
-  }
+/* ==================================================
+   6. CONTACT PAGE
+   ================================================== */
 
-  .about-intro-section,
-  .about-services-section {
-    padding: 3rem 0;
-  }
+/* ---------- Contact Hero ---------- */
+
+/* Dark header banner at the top of contact.html */
+.contact-hero {
+  padding: 5rem 1rem 7rem;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.35), transparent 60%),
+    #171923;
 }
 
-
-/* ---------- REDUCED MOTION ---------- */
-/* Reduce card movement for visitors who prefer less animation */
-@media (prefers-reduced-motion: reduce) {
-  .about-service-card {
-    transition: none;
-  }
-
-  .about-service-card:hover {
-    transform: none;
-  }
+/* Light purple uppercase label above "Let's work together." */
+.contact-eyebrow {
+  margin-bottom: 0.75rem;
+  color: #b9b5ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
+/* Main "Let's work together." heading on contact.html */
+.contact-hero h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
 
-/* ---------- PRIVACY AND TERMS PAGES ---------- */
-/* Controls the width, spacing, and readability of legal text */
-.legal-page {
-  max-width: 850px;
-  min-height: 65vh;
-  padding-top: 3.5rem;
+/* Subtitle paragraph under the Contact page main heading */
+.contact-hero > .container > p:last-child {
+  max-width: 600px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.1rem;
+}
+
+/* ---------- Contact Cards (Info & Form) ---------- */
+
+/* Pulls the two contact cards slightly upward so they overlap the dark hero */
+.contact-section {
+  position: relative;
+  margin-top: -3rem;
   padding-bottom: 4rem;
 }
 
-.legal-page h1 {
-  margin-bottom: 0.5rem;
-  font-weight: 750;
+/* Shared sizing, padding, rounded corners, and shadow for both Contact cards */
+.contact-info,
+.contact-form-card {
+  height: 100%;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: #fff;
+  border: 1px solid #e7eaf0;
+  border-radius: 1.2rem;
+  box-shadow: 0 1rem 3rem rgba(23, 25, 35, 0.08);
 }
 
-.legal-page h2 {
-  margin-top: 2rem;
+/* Dark theme styling for the left "Get in touch" info card */
+.contact-info {
+  color: #fff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(108, 99, 255, 0.28), transparent 35%),
+    #171923;
+  border-color: transparent;
+}
+
+/* Headings inside both Contact cards */
+.contact-info h2,
+.contact-form-card h2 {
   margin-bottom: 0.75rem;
-  font-size: 1.25rem;
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+/* Intro text at the top of the dark "Get in touch" card */
+.contact-info > p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Divider blocks inside the dark "Get in touch" card (Email, Follow me, Services, etc.) */
+.contact-detail,
+.contact-message-tips {
+  margin-top: 1.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Subheadings inside the dark "Get in touch" card */
+.contact-detail h3,
+.contact-message-tips h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
-.legal-page p {
-  color: #4f5665;
-  line-height: 1.75;
+/* Paragraphs and bullet lists inside the dark "Get in touch" card */
+.contact-detail p,
+.contact-detail ul,
+.contact-message-tips ul {
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.72);
 }
 
+/* Bullet indentation inside the dark "Get in touch" card */
+.contact-detail ul,
+.contact-message-tips ul {
+  padding-left: 1.2rem;
+}
 
-/* ---------- CONTACT PAGE MESSAGE TIPS ---------- */
-/* A small helpful box that can be added to the existing Contact page */
+/* Email link color inside the dark "Get in touch" card */
+.contact-detail a {
+  color: #c7c3ff;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+/* Email link hover state */
+.contact-detail a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- Contact Form Controls ---------- */
+
+/* Subtitle under "Tell me about your project" */
+.contact-form-card > p {
+  color: #697386;
+}
+
+/* Form field labels (Your name, Email address, etc.) */
+.contact-form-card .form-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+
+/* Input boxes and dropdown height, padding, and rounded corners */
+.contact-form-card .form-control,
+.contact-form-card .form-select {
+  min-height: 49px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #dce0e8;
+  border-radius: 0.65rem;
+}
+
+/* Placeholder text color inside form inputs */
+.contact-form-card .form-control::placeholder {
+  color: #98a1b2;
+}
+
+/* Purple border and glow when typing inside a form input */
+.contact-form-card .form-control:focus,
+.contact-form-card .form-select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 0.22rem rgba(108, 99, 255, 0.15);
+}
+
+/* Height of the "Project details" message box */
+.contact-form-card textarea.form-control {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Purple "Send project enquiry" submit button */
+.contact-submit {
+  min-height: 52px;
+  border: 0;
+  border-radius: 0.65rem;
+  background: #6c63ff;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Darker purple and slight lift when hovering over the submit button */
+.contact-submit:hover {
+  background: #5148df;
+  box-shadow: 0 0.5rem 1rem rgba(108, 99, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+/* Hides the anti-spam honeypot input off-screen */
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Optional light-background tips card */
 .contact-tips {
   margin-top: 2rem;
   padding: 1.5rem;
@@ -1332,116 +835,349 @@
   border-radius: 1rem;
 }
 
+/* Heading inside the optional light tips box */
 .contact-tips h2 {
   margin-bottom: 0.75rem;
   font-size: 1.25rem;
   font-weight: 700;
 }
 
+/* Text and list items inside the optional light tips box */
 .contact-tips p,
 .contact-tips li {
   color: #697386;
 }
 
+/* Bullet indentation inside the optional light tips box */
 .contact-tips ul {
   margin-bottom: 1rem;
   padding-left: 1.25rem;
 }
 
+/* Links inside the optional light tips box */
 .contact-tips a {
   color: #4d45d8;
   font-weight: 600;
 }
 
+/* ---------- Contact Bottom Banner ---------- */
 
-/* Add these 3 lines to your CSS file */
-@-webkit-keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* Dark banner above the footer on contact.html */
+.contact-bottom {
+  padding: 4rem 1rem;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.28), transparent 60%),
+    #171923;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* Heading inside the Contact bottom banner */
+.contact-bottom h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+/* Subtitle inside the Contact bottom banner */
+.contact-bottom p {
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 
-/* Arrange the social icons in a row and add space between them */
+/* ==================================================
+   7. PRIVACY & TERMS PAGES
+   ================================================== */
+
+/* Controls width and vertical spacing on privacy.html and terms.html */
+.legal-page {
+  max-width: 850px;
+  min-height: 65vh;
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+}
+
+/* Main "Privacy" or "Terms" title */
+.legal-page h1 {
+  margin-bottom: 0.5rem;
+  font-weight: 750;
+}
+
+/* Section subheadings on Privacy and Terms pages */
+.legal-page h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Body text readability on Privacy and Terms pages */
+.legal-page p {
+  color: #4f5665;
+  line-height: 1.75;
+}
+
+
+/* ==================================================
+   8. FOOTER & SOCIAL ICON LINKS
+   ================================================== */
+
+/* Main dark footer container used across pages */
+.site-footer {
+  padding: 3.5rem 0 1.25rem;
+  color: #adb5bd;
+  background: #10121a;
+}
+
+/* Column headings inside the footer (Pages, Services, Connect, etc.) */
+.site-footer h3 {
+  margin-bottom: 1rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Brand title size in the left column of the footer */
+.site-footer .footer-title {
+  font-size: 1.2rem;
+}
+
+/* Removes default bullets from footer link lists */
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Spacing between footer links */
+.site-footer li {
+  margin-bottom: 0.45rem;
+}
+
+/* Footer link color */
+.site-footer a {
+  color: #adb5bd;
+  text-decoration: none;
+}
+
+/* Footer link hover state */
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Horizontal divider line above the copyright bar */
+.site-footer hr {
+  margin: 2rem 0 1.25rem;
+  border-color: #3b3e48;
+}
+
+/* Bottom row holding copyright text on the left and Privacy/Terms on the right */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #adb5bd;
+  font-size: 0.85rem;
+}
+
+/* Adds spacing between the Privacy and Terms links */
+.footer-bottom a + a {
+  margin-left: 1rem;
+}
+
+/* ---------- Social Icon Buttons (Contact & Footer) ---------- */
+
+/* Horizontal flex row with spacing for social media icon circles */
+.contact-social-icons,
 .footer-social {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
 
-/* Make each social link a round, centered icon button */
+/* Round button shape and size for all social media icons */
+.contact-social-icons a,
 .footer-social a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
+  font-size: 1.15rem;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Light circle colors for social icons on the Contact card */
+.contact-social-icons a {
+  color: #4d45d8;
+  background: #f7f8fb;
+  border: 1px solid #e7eaf0;
+}
+
+/* Purple fill on hover for social icons on the Contact card */
+.contact-social-icons a:hover,
+.contact-social-icons a:focus-visible {
+  color: #fff;
+  background: #4d45d8;
+  border-color: #4d45d8;
+  transform: translateY(-2px);
+}
+
+/* Subtle dark circle colors for social icons in the Footer */
+.footer-social a {
   color: #adb5bd;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
-  font-size: 1.15rem;
-  text-decoration: none;
 }
 
-/* Change the button colors when someone points at an icon */
-.footer-social a:hover {
+/* Bright white fill on hover for social icons in the Footer */
+.footer-social a:hover,
+.footer-social a:focus-visible {
   color: #171923;
   background: #fff;
-}
-
-/* ---------- LANGUAGE SWITCHER & HIDDEN GOOGLE TRANSLATE ---------- */
-
-/* Match the dark navbar and purple (#6c63ff) focus accent */
-#language-switcher {
-  min-width: 78px;
-  color: #fff;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 0.45rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-
-#language-switcher:hover {
   border-color: #fff;
+  transform: translateY(-2px);
 }
 
-#language-switcher:focus {
-  border-color: #6c63ff;
-  box-shadow: 0 0 0 0.22rem rgba(108, 99, 255, 0.35);
+
+/* ==================================================
+   9. RESPONSIVE ADJUSTMENTS & ACCESSIBILITY
+   ================================================== */
+
+/* ---------- Tablet & Below (screens 991px wide or smaller) ---------- */
+@media (max-width: 991.98px) {
+  /* Reduces the overlap of the Contact cards on tablets */
+  .contact-section {
+    margin-top: -2rem;
+  }
+
+  /* Lets the left Contact info card size naturally when stacked */
+  .contact-info {
+    height: auto;
+  }
 }
 
-#language-switcher option {
-  color: #fff;
-  background-color: #171923;
+/* ---------- Mobile Phones (screens 767px wide or smaller) ---------- */
+@media (max-width: 767.98px) {
+  /* Centers the Home hero text on phones */
+  .home-hero {
+    padding: 3.5rem 0;
+    text-align: center;
+  }
+
+  /* Centers the Home intro paragraph block on phones */
+  .home-intro {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  /* Centers the "See My Services" and "Contact Me" buttons on phones */
+  .home-buttons {
+    justify-content: center;
+  }
+
+  /* Shorter carousel image height on phones */
+  #mediaCarousel .carousel-item img {
+    height: 240px;
+  }
+
+  /* Tighter caption box padding on phones */
+  #mediaCarousel .carousel-caption {
+    right: 12%;
+    bottom: 1rem;
+    left: 12%;
+    padding: 0.65rem;
+  }
+
+  /* Smaller carousel caption heading on phones */
+  #mediaCarousel .carousel-caption h2 {
+    font-size: 1rem;
+  }
+
+  /* Smaller carousel caption text on phones */
+  #mediaCarousel .carousel-caption p {
+    font-size: 0.85rem;
+  }
+
+  /* Stacks copyright and Privacy/Terms links vertically on phones */
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
-/* Completely hide the Google Translate top bar, popups, and spinner */
-.goog-te-banner-frame.skiptranslate,
-.VIpgJd-ZVi9od-ORHb-OEVmcd,
-.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
-#goog-gt-tt,
-.goog-te-balloon-frame,
-.goog-te-spinner-pos {
-  display: none !important;
+/* ---------- Small Mobile Phones (screens 575px wide or smaller) ---------- */
+@media (max-width: 575.98px) {
+  /* Reduces header padding on Gallery and About pages on small phones */
+  .gallery-hero,
+  .about-hero {
+    padding: 2.75rem 0;
+  }
+
+  /* Reduces top padding above the gallery grid on small phones */
+  .gallery-main {
+    padding-top: 2rem;
+  }
+
+  /* Aligns gallery toolbar items to the left when stacked */
+  .gallery-toolbar {
+    align-items: flex-start;
+  }
+
+  /* Makes the gallery category buttons stretch full width on small phones */
+  .gallery-toolbar .btn-group {
+    width: 100%;
+  }
+
+  /* Gives each category filter button equal width on small phones */
+  .gallery-toolbar .btn-group .btn {
+    flex: 1;
+  }
+
+  /* Allows modal footer buttons and description to wrap onto two lines */
+  .gallery-modal .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  /* Moves the photo description below the Previous/Next buttons on small phones */
+  #viewerDesc {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  /* Reduces section padding on the About page on small phones */
+  .about-intro-section,
+  .about-services-section {
+    padding: 3rem 0;
+  }
+
+  /* Reduces top hero padding on the Contact page on small phones */
+  .contact-hero {
+    padding: 3.5rem 1rem 5rem;
+  }
+
+  /* Reduces inner card padding on the Contact page on small phones */
+  .contact-info,
+  .contact-form-card {
+    padding: 1.4rem;
+  }
 }
 
-/* Stop Google Translate from pushing your sticky navbar down 40px */
-html,
-body {
-  top: 0 !important;
-  position: static !important;
-}
+/* ---------- Reduced Motion Accessibility ---------- */
+/* Turns off smooth scrolling and hover animations for visitors who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* Remove yellow hover highlight box on translated text */
-.goog-text-highlight {
-  background-color: transparent !important;
-  box-shadow: none !important;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
