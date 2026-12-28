@@ -1393,3 +1393,55 @@
   color: #171923;
   background: #fff;
 }
+
+/* ---------- LANGUAGE SWITCHER & HIDDEN GOOGLE TRANSLATE ---------- */
+
+/* Match the dark navbar and purple (#6c63ff) focus accent */
+#language-switcher {
+  min-width: 78px;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#language-switcher:hover {
+  border-color: #fff;
+}
+
+#language-switcher:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 0.22rem rgba(108, 99, 255, 0.35);
+}
+
+#language-switcher option {
+  color: #fff;
+  background-color: #171923;
+}
+
+/* Completely hide the Google Translate top bar, popups, and spinner */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-spinner-pos {
+  display: none !important;
+}
+
+/* Stop Google Translate from pushing your sticky navbar down 40px */
+html,
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+/* Remove yellow hover highlight box on translated text */
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}

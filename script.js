@@ -3,6 +3,7 @@
    1. Mobile menu open/close
    2. Footer year (auto-fill)
    3. Language switcher (Google Translate hidden in background)
+   4. Gallery filters and photo viewer
    ============================================================ */
 
 
@@ -39,6 +40,13 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
       { pageLanguage: "en", autoDisplay: false },
       "google_translate_element"
     );
+
+    // Restore saved language once Google's hidden combo box is ready
+    const saved = localStorage.getItem("site_lang");
+    if (saved && saved !== "en") {
+      select.value = saved;
+      waitForComboAndApply(saved);
+    }
   };
 
   // Load Google Translate script
@@ -52,23 +60,26 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   const style = document.createElement("style");
   style.textContent = `
     .goog-te-banner-frame,
-    .skiptranslate,
+    .goog-te-banner-frame.skiptranslate,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
     #goog-gt-tt,
     .goog-te-balloon-frame,
     .goog-logo-link,
-    .goog-te-gadget {
+    .goog-te-gadget,
+    .goog-te-spinner-pos {
       display: none !important;
     }
-    body { top: 0 !important; }
+    html, body {
+      top: 0 !important;
+      position: static !important;
+    }
+    .goog-text-highlight {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
   `;
   document.head.appendChild(style);
-
-  // Restore saved language
-  const saved = localStorage.getItem("site_lang");
-  if (saved && saved !== "en") {
-    select.value = saved;
-    setTimeout(() => applyLanguage(saved), 800);
-  }
 
   // When visitor changes the dropdown
   select.addEventListener("change", () => {
@@ -77,26 +88,46 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     applyLanguage(lang);
   });
 
+  function waitForComboAndApply(lang, tries = 0) {
+    const combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      applyLanguage(lang);
+    } else if (tries < 20) {
+      setTimeout(() => waitForComboAndApply(lang, tries + 1), 250);
+    }
+  }
+
   function applyLanguage(lang) {
+    const combo = document.querySelector(".goog-te-combo");
+
     if (lang === "en") {
       document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-      location.reload();
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${location.hostname}`;
+      if (combo) {
+        combo.value = "en";
+        combo.dispatchEvent(new Event("change"));
+      }
       return;
     }
+
     document.cookie = `googtrans=/en/${lang}; path=/`;
     document.cookie = `googtrans=/en/${lang}; path=/; domain=${location.hostname}`;
-    location.reload();
+
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event("change"));
+    }
   }
 })();
 
 
-// Gallery filters and photo viewer
-
+/* ===== 4. GALLERY FILTERS AND PHOTO VIEWER ===== */
 document.addEventListener("DOMContentLoaded", () => {
+  const modalElement = document.getElementById("photoViewerModal");
+  if (!modalElement) return; // Skip on pages without the gallery
+
   const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
   const filterButtons = document.querySelectorAll(".filter-btn");
-
-  const modalElement = document.getElementById("photoViewerModal");
   const viewerModal = new bootstrap.Modal(modalElement);
 
   const viewerImg = document.getElementById("viewerImg");
@@ -107,18 +138,18 @@ document.addEventListener("DOMContentLoaded", () => {
   let visibleCards = [];
   let currentIndex = 0;
 
-  // Get photos that are currently visible
   function updateVisibleCards() {
     visibleCards = galleryItems
       .filter((item) => !item.hidden)
       .map((item) => item.querySelector(".phone-photo-card"));
 
-    photoCount.textContent = `Showing ${visibleCards.length} ${
-      visibleCards.length === 1 ? "photo" : "photos"
-    }`;
+    if (photoCount) {
+      photoCount.textContent = `Showing ${visibleCards.length} ${
+        visibleCards.length === 1 ? "photo" : "photos"
+      }`;
+    }
   }
 
-  // Put the selected photo and details in the viewer
   function showPhoto(index) {
     if (visibleCards.length === 0) return;
 
@@ -134,7 +165,6 @@ document.addEventListener("DOMContentLoaded", () => {
     viewerDesc.textContent = card.dataset.desc || "";
   }
 
-  // Open the viewer for a selected photo
   function openPhoto(card) {
     updateVisibleCards();
     currentIndex = visibleCards.indexOf(card);
@@ -145,22 +175,21 @@ document.addEventListener("DOMContentLoaded", () => {
     viewerModal.show();
   }
 
-  // Let visitors open a photo by clicking it
   document.querySelectorAll(".phone-photo-card").forEach((card) => {
     card.addEventListener("click", () => openPhoto(card));
   });
 
-  // Show the next photo
-  document.getElementById("nextPhotoBtn").addEventListener("click", () => {
-    showPhoto(currentIndex + 1);
-  });
+  const nextBtn = document.getElementById("nextPhotoBtn");
+  const prevBtn = document.getElementById("prevPhotoBtn");
 
-  // Show the previous photo
-  document.getElementById("prevPhotoBtn").addEventListener("click", () => {
-    showPhoto(currentIndex - 1);
-  });
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => showPhoto(currentIndex + 1));
+  }
 
-  // Use arrow keys to move through photos while the viewer is open
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => showPhoto(currentIndex - 1));
+  }
+
   document.addEventListener("keydown", (event) => {
     if (!modalElement.classList.contains("show")) return;
 
@@ -168,7 +197,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
   });
 
-  // Filter photos by category
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const selectedFilter = button.dataset.filter;
@@ -191,6 +219,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Set the correct photo count when the page first opens
   updateVisibleCards();
 });
