@@ -1364,3 +1364,32 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+
+/* Arrange the social icons in a row and add space between them */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Make each social link a round, centered icon button */
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #adb5bd;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+/* Change the button colors when someone points at an icon */
+.footer-social a:hover {
+  color: #171923;
+  background: #fff;
+}
